@@ -1,16 +1,25 @@
 # HANDOFF
-Updated: 2026-11-27 16:59
+Updated: 2026-11-30 14:48
+
 ## Game summary
-Mesh driving game on a procedural highway with neighborhoods, highway gas stations, custom car physics, engine/wind audio, crash/skid FX, and separate wheel entities that spin and steer.
+Mesh driving game on a procedural highway with neighborhoods, highway gas stations, custom car physics, engine/wind audio, crash/skid FX, and separate wheel entities that spin and steer. Scripts are split: entry is scripts/main.lua; modules live under scripts/base/ and scripts/story/.
+
 ## Current task
-Done: Added highway gas stations (`models/gas_station.glb`), forecourt deck surface integration, OBB collisions, and fuel/refueling gameplay.
+Done: fixed a Play compile failure. pinecone-project.json had last_game pointing at scripts/base/world.lua (a module). Play then treated cleanup_physics3d as an illegal top-level callback (line 12: supported callbacks start/update/draw). Restored last_game to scripts/main.lua, started preview on that path, and saved the project.
+
 ## Recent changes
-- Built `models/gas_station.glb` (528 triangles, 128x128 texture) with forecourt pad, canopy, 2 fuel pump islands, convenience store, and highway pylon sign; synced to `scripts/models/gas_station.glb`.
-- Placed `ACTIVE_GAS = 2` gas stations in entity slots 122–123 at `GAS_FIRST_Z = 127.5`, `GAS_SPACING = 270.0` (midway between neighborhoods, alternating sides).
-- Added `query_gas_station_deck` into `sample_surface_point` / `eval_surface_at` and OBB collisions for store, pump islands, pillars, and sign in `resolve_world_collisions`.
-- Added fuel consumption, limp mode at 0% fuel (`22 mph`), automatic refueling when stopped/slow under the canopy, and a compact fuel bar + status in `draw()`.
-- Added `test_highway_gas_stations` (12/12 tests passing; 150 draw calls, 14,200 triangles).
+- pinecone-project.json: last_game scripts/base/world.lua -> scripts/main.lua
+- No game-logic edits; modules are fine when imported from main.lua
+
+## Verification
+- pinecone_check scripts/main.lua: OK, mode=mesh, 14536 instructions
+- pinecone_preview start path=scripts/main.lua: ok, running, over_budget null
+- pinecone_save_project: saved
+
 ## Next steps
-1. Optional playtest tuning of fuel burn/refill rates or refuel sound effect.
+1. Keep Play / last_game on scripts/main.lua only; never set last_game to a base/ or story/ module
+2. Optional playtest items from INDEX remain open
+
 ## Known problems
-- none
+- Compiling any scripts/base/*.lua or scripts/story/*.lua alone fails (no api_version/set_mode); that is expected for import modules
+- pinecone_screenshot target=preview can return a stale pane image while the game runs

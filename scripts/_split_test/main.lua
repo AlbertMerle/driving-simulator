@@ -1,0 +1,2 @@
+-- Scratch file kept in the repository only as an empty placeholder.
+-- Nothing imports this file; the game entry point is scripts/main.lua.

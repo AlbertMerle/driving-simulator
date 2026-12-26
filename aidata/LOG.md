@@ -2,6 +2,18 @@
 
 Append-only conversation and update history.
 
+## 2026-11-30 — fix Play last_game (line 12)
+- User: game does not compile; line 12 error
+- Done: `last_game` was `scripts/base/world.lua`; Play compiled that module alone and failed on `cleanup_physics3d` (line 12). Set `last_game` to `scripts/main.lua`, preview ok, project saved
+- Decisions: only `scripts/main.lua` is the playable entry; base/story modules are import-only
+- Next: optional playtest items from INDEX
+
+## 2026-11-30 — Antigravity Pinecone MCP
+- User: ensure Pinecone editor MCP is configured in Antigravity
+- Done: `antigravity mcp add --type http pinecone http://127.0.0.1:22744/mcp`; listed enabled; initialize against live server ok (`pinecone-agent` 1.0.3)
+- Decisions: use Antigravity global MCP config (`~/.gemini/config/mcp_config.json`); URL matches Drive `.mcp.json` / `.pinecone/mcp/server.json`
+- Next: if editor port changes after restart, update the Antigravity pinecone URL
+
 ## 2026-11-26 — smaller wheels, spin/steer, steer-only controls
 - User: make wheels a bit smaller (not flush with rims); spin with speed; steer visually when turning; A/D/arrows only steer (no forward drive); only W/Up drives; body turns only while moving
 - Done: split `wheel.glb` from car body; attached wheel ents 28–31 with speed spin + front steer; replaced camera-relative WASD with car-relative throttle/steer; ROAD_SLOTS=23 for draw budget; 7/7 tests pass; project saved
